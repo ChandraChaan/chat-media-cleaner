@@ -122,7 +122,7 @@ The manifest asks for `MANAGE_EXTERNAL_STORAGE`, and for `READ_`/`WRITE_EXTERNAL
 
 ## Privacy
 
-- **No internet permission.** The app can't send anything anywhere, and has no analytics, ads or crash reporting.
+- **No internet permission.** The app can't send anything anywhere, and has no analytics, ads or crash reporting. This is true of every released build so far and of any build made from this repository as it is. The code also contains an optional backend (an update check, anonymous version statistics the user must agree to, and a feedback form) that only exists in a build made with the developer's own Firebase values; [docs/ADMIN.md](docs/ADMIN.md) says exactly what such a build sends. Your files, their names and your chats are never sent in either.
 - A scan reads file names, sizes and dates. Files are only opened to draw thumbnails and to show or play them on screen when you open them.
 - Sharing a file opens Android's share sheet; the app you pick there gets that file and nothing else.
 - Settings, the trash list and where you stopped each video are stored in the app's private storage on your phone.
@@ -164,6 +164,7 @@ Flutter app with a small Kotlin layer for folder access. Pull requests are welco
 | [`ViewKinds`](lib/features/viewer/domain/view_kind.dart) | Decides from extension and MIME type whether a file is shown as a picture, video, sound, PDF or text. |
 | [`ViewerScreen`](lib/features/viewer/presentation/viewer_screen.dart) | One swipeable page per file. Video and audio play through [`video_player`](https://pub.dev/packages/video_player) (ExoPlayer) straight from the `content://` address; [`VideoControls`](lib/features/viewer/presentation/player_controls.dart) adds the gestures. |
 | [`PlaybackPositions`](lib/features/viewer/domain/playback_positions.dart) | Where each video was stopped, for the 200 most recent. |
+| [`AppBackend` / `AdminBackend`](lib/features/backend/domain/app_backend.dart) | The optional backend and the owner's console ([docs/ADMIN.md](docs/ADMIN.md)): interfaces with Firebase implementations that are only used in a build made with Firebase values, and offline stand-ins otherwise. [`AdminStats`](lib/features/admin/domain/admin_stats.dart) turns install records into the console's numbers. |
 | Flutter UI | Riverpod 3 controllers per screen; folder explainer, home, review grid, file browser, viewer, trash and settings; light and dark themes. |
 
 ### Build and test
@@ -177,6 +178,8 @@ flutter test                                        # Dart unit and widget tests
 (cd android && ./gradlew :app:testDebugUnitTest)    # Kotlin tests
 flutter build apk --release --split-per-abi
 ```
+
+A build made this way has no backend and no internet permission. [docs/ADMIN.md](docs/ADMIN.md) covers the optional backend, its security rules (`cd tools/admin && npm install && npm run test:rules`) and the local emulators.
 
 README screenshots and the launcher icon are rendered by tests with fake data:
 
