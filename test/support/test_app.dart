@@ -54,7 +54,11 @@ final class TestApp {
   final openedLinks = <Uri>[];
   DateTime now;
 
-  Widget build() => ProviderScope(
+  Widget build() => wrap(const ChatMediaCleanerApp());
+
+  /// [child] with every provider faked: the whole app, or one screen
+  /// inside a [MaterialApp] of its own.
+  Widget wrap(Widget child) => ProviderScope(
     overrides: [
       mediaStorageProvider.overrideWithValue(storage),
       mediaViewerProvider.overrideWithValue(storage),
@@ -75,7 +79,7 @@ final class TestApp {
         return true;
       }),
     ],
-    child: const ChatMediaCleanerApp(),
+    child: child,
   );
 
   /// Pumps the app on a phone-sized screen (Pixel 7: 412 x 915 dp).
