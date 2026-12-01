@@ -640,7 +640,7 @@
   "removeFavourite": "Remove from favourites",
   "allFilesTitle": "Browse all your files",
   "allFilesBody": "Allow access to all files to use Chat Media Cleaner as a file manager: browse your whole phone and memory card, copy, move, compress and clean up anything. Files stay on your phone; the app has no internet permission.",
-  "allFilesAccessBody": "Use the app as a full file manager for your phone and memory card. Your chat apps' media folders are then found for you, with no folder picking. Nothing leaves your phone.",
+  "allFilesAccessBody": "Use the app as a full file manager for your phone and memory card. Your chat apps' media folders are then found for you, with no folder picking. Your files never leave your phone.",
   "allFilesWithout": "Without it, the app works in the folders you choose.",
   "allowAllFiles": "Allow access to all files",
   "allFilesOn": "All files access is on.",
@@ -887,7 +887,7 @@
   },
   "storageCleanUp": "Clean up",
   "storageScanTitle": "See what's using space",
-  "storageScanBodyAll": "Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. Nothing leaves your phone.",
+  "storageScanBodyAll": "Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. None of it leaves your phone.",
   "storageScanBodyFolders": "Scanning reads file names and sizes in the folders you chose. Allow access to all files to scan your whole phone.",
   "storageScanning": "Looking through your storage…",
   "storageSkipped": "Some folders can't be read by any app (for example other apps' private data) and are not included.",
@@ -910,5 +910,165 @@
         "type": "String"
       }
     }
-  }
+  },
+  "promiseFilesStay": "Your files, their names and your chats never leave your phone.",
+  "allFilesBodyOnline": "Allow access to all files to use Chat Media Cleaner as a file manager: browse your whole phone and memory card, copy, move, compress and clean up anything. Files stay on your phone; the app never uploads them.",
+  "privacyBodyOnline": "No ads and no account. Your files, their names and your chats never leave your phone. The app goes online only to check for updates and announcements, to share anonymous statistics if you allow it, and to send feedback you write.",
+  "settingsPrivacy": "Privacy and feedback",
+  "usageSetting": "Share anonymous statistics",
+  "usageSettingBody": "The app's version, your phone's language and the days you open the app. Never your files, folders or chats.",
+  "usageAskTitle": "Help improve the app?",
+  "usageAskBody": "Share anonymous statistics: the app's version, your phone's language and the days you open the app. Never anything about your files, folders or chats. You can change this in Settings.",
+  "usageAskYes": "Share",
+  "usageAskNo": "No thanks",
+  "deleteDataTitle": "Delete my statistics",
+  "deleteDataBody": "Deletes this install's record and any feedback you sent, and turns sharing off.",
+  "deleteDataConfirm": "Delete",
+  "deleteDataDone": "Deleted. Sharing is now off.",
+  "deleteDataFailed": "Couldn't delete right now. Please try again when you're online.",
+  "versionLine": "Version {version} ({build})",
+  "@versionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackTitle": "Send feedback",
+  "feedbackIdea": "Idea",
+  "feedbackProblem": "Problem",
+  "feedbackPraise": "Praise",
+  "feedbackHint": "What should the developer know?",
+  "feedbackDisclosure": "Sent with the app's version and your phone's language. Nothing about your files is attached, so please describe the problem in your own words.",
+  "feedbackSend": "Send",
+  "feedbackSent": "Thank you. Your feedback was sent.",
+  "feedbackOffline": "No connection. Please try again when you're online.",
+  "feedbackFailed": "Couldn't send. Please try again.",
+  "updateAction": "Update",
+  "updateAvailableTitle": "A newer version is available",
+  "updateAvailableBody": "Get the latest fixes and features from Google Play.",
+  "updateRequiredTitle": "Update needed",
+  "updateRequiredBody": "This version of Chat Media Cleaner is no longer supported. Update it from Google Play to carry on. Your files and the app's trash are not affected.",
+  "linkFailed": "Couldn't open that. Please try again.",
+  "noticeDismiss": "Dismiss",
+  "adminTitle": "Owner console",
+  "adminUnavailable": "This build has no backend. Build it with the Firebase values to use the console (docs/ADMIN.md).",
+  "adminSignInBody": "Sign in with the Google account that has admin access.",
+  "adminSignIn": "Sign in with Google",
+  "adminTestSignInTitle": "Local emulators (debug build)",
+  "adminEmail": "Email",
+  "adminPassword": "Password",
+  "adminTestSignIn": "Sign in to the emulator",
+  "adminNotAllowedTitle": "Not an admin",
+  "adminNotAllowedBody": "This account has no admin access yet. Grant it to the account below (docs/ADMIN.md), then check again.",
+  "adminAccountId": "Account id: {uid}",
+  "@adminAccountId": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCheckAgain": "Check again",
+  "adminSignOut": "Sign out",
+  "adminRefresh": "Refresh",
+  "adminTabOverview": "Overview",
+  "adminTabFeedback": "Feedback",
+  "adminTabApp": "App",
+  "adminInstalls": "Installs",
+  "adminNewToday": "New today",
+  "adminNew7": "New, 7 days",
+  "adminNew30": "New, 30 days",
+  "adminActiveToday": "Active today",
+  "adminActive7": "Active, 7 days",
+  "adminActive30": "Active, 30 days",
+  "adminAway30": "Not seen for 30+ days",
+  "adminOpenedOnce": "Opened on one day only",
+  "adminNewByDay": "New installs, last 14 days",
+  "adminVersions": "App version",
+  "adminLanguages": "Phone language",
+  "adminNoInstalls": "No install has reported yet.",
+  "adminOverviewNote": "Counts only installs that share statistics. Active means the app was opened that day.",
+  "adminFeedbackOpen": "Open ({count})",
+  "@adminFeedbackOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminFeedbackDone": "Done ({count})",
+  "@adminFeedbackDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminNoFeedback": "Nothing here.",
+  "adminFeedbackMeta": "{date} · {version} ({build}) · {lang}",
+  "@adminFeedbackMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      },
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNote": "Note",
+  "adminNoteValue": "Note: {note}",
+  "@adminNoteValue": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMarkDone": "Mark done",
+  "adminReopen": "Reopen",
+  "adminDeleteFeedback": "Delete feedback",
+  "adminDeleteFeedbackConfirm": "Delete this feedback for good?",
+  "adminActionFailed": "That didn't work. Check the connection, and that this account is still an admin.",
+  "adminThisBuild": "This phone runs build {build}.",
+  "@adminThisBuild": {
+    "placeholders": {
+      "build": {
+        "type": "int"
+      }
+    }
+  },
+  "adminLatestBuild": "Build on Google Play",
+  "adminLatestBuildHelp": "Older builds are told a newer version is available. 0 turns this off.",
+  "adminMinBuild": "Oldest build allowed",
+  "adminMinBuildHelp": "Builds below this are blocked until they update. 0 blocks nothing.",
+  "adminAnnouncement": "Announcement",
+  "adminAnnouncementHelp": "Shown on the home screen until closed. Leave the title empty for none.",
+  "adminNoticeTitle": "Title",
+  "adminNoticeBody": "Message",
+  "adminNoticeLink": "Link (https, optional)",
+  "adminSaved": "Saved.",
+  "adminProblemMinAboveLatest": "The oldest build allowed can't be above the build on Google Play.",
+  "adminProblemNoTitle": "An announcement needs a title.",
+  "adminProblemBadLink": "The link must start with https://",
+  "adminBlockTitle": "Block older builds?",
+  "adminBlockBody": "Every install below build {build} will only see “Update needed” until it updates. Make sure build {build} or newer is live on Google Play for everyone first.",
+  "@adminBlockBody": {
+    "placeholders": {
+      "build": {
+        "type": "int"
+      }
+    }
+  },
+  "adminBlockConfirm": "Block them"
 }

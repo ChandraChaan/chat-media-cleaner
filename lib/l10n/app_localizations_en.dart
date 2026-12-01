@@ -955,7 +955,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allFilesAccessBody =>
-      'Use the app as a full file manager for your phone and memory card. Your chat apps\' media folders are then found for you, with no folder picking. Nothing leaves your phone.';
+      'Use the app as a full file manager for your phone and memory card. Your chat apps\' media folders are then found for you, with no folder picking. Your files never leave your phone.';
 
   @override
   String get allFilesWithout =>
@@ -1314,7 +1314,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageScanBodyAll =>
-      'Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. Nothing leaves your phone.';
+      'Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. None of it leaves your phone.';
 
   @override
   String get storageScanBodyFolders =>
@@ -1339,4 +1339,321 @@ class AppLocalizationsEn extends AppLocalizations {
   String volumeFree(String free) {
     return '$free free';
   }
+
+  @override
+  String get promiseFilesStay =>
+      'Your files, their names and your chats never leave your phone.';
+
+  @override
+  String get allFilesBodyOnline =>
+      'Allow access to all files to use Chat Media Cleaner as a file manager: browse your whole phone and memory card, copy, move, compress and clean up anything. Files stay on your phone; the app never uploads them.';
+
+  @override
+  String get privacyBodyOnline =>
+      'No ads and no account. Your files, their names and your chats never leave your phone. The app goes online only to check for updates and announcements, to share anonymous statistics if you allow it, and to send feedback you write.';
+
+  @override
+  String get settingsPrivacy => 'Privacy and feedback';
+
+  @override
+  String get usageSetting => 'Share anonymous statistics';
+
+  @override
+  String get usageSettingBody =>
+      'The app\'s version, your phone\'s language and the days you open the app. Never your files, folders or chats.';
+
+  @override
+  String get usageAskTitle => 'Help improve the app?';
+
+  @override
+  String get usageAskBody =>
+      'Share anonymous statistics: the app\'s version, your phone\'s language and the days you open the app. Never anything about your files, folders or chats. You can change this in Settings.';
+
+  @override
+  String get usageAskYes => 'Share';
+
+  @override
+  String get usageAskNo => 'No thanks';
+
+  @override
+  String get deleteDataTitle => 'Delete my statistics';
+
+  @override
+  String get deleteDataBody =>
+      'Deletes this install\'s record and any feedback you sent, and turns sharing off.';
+
+  @override
+  String get deleteDataConfirm => 'Delete';
+
+  @override
+  String get deleteDataDone => 'Deleted. Sharing is now off.';
+
+  @override
+  String get deleteDataFailed =>
+      'Couldn\'t delete right now. Please try again when you\'re online.';
+
+  @override
+  String versionLine(String version, int build) {
+    return 'Version $version ($build)';
+  }
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackIdea => 'Idea';
+
+  @override
+  String get feedbackProblem => 'Problem';
+
+  @override
+  String get feedbackPraise => 'Praise';
+
+  @override
+  String get feedbackHint => 'What should the developer know?';
+
+  @override
+  String get feedbackDisclosure =>
+      'Sent with the app\'s version and your phone\'s language. Nothing about your files is attached, so please describe the problem in your own words.';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Thank you. Your feedback was sent.';
+
+  @override
+  String get feedbackOffline =>
+      'No connection. Please try again when you\'re online.';
+
+  @override
+  String get feedbackFailed => 'Couldn\'t send. Please try again.';
+
+  @override
+  String get updateAction => 'Update';
+
+  @override
+  String get updateAvailableTitle => 'A newer version is available';
+
+  @override
+  String get updateAvailableBody =>
+      'Get the latest fixes and features from Google Play.';
+
+  @override
+  String get updateRequiredTitle => 'Update needed';
+
+  @override
+  String get updateRequiredBody =>
+      'This version of Chat Media Cleaner is no longer supported. Update it from Google Play to carry on. Your files and the app\'s trash are not affected.';
+
+  @override
+  String get linkFailed => 'Couldn\'t open that. Please try again.';
+
+  @override
+  String get noticeDismiss => 'Dismiss';
+
+  @override
+  String get adminTitle => 'Owner console';
+
+  @override
+  String get adminUnavailable =>
+      'This build has no backend. Build it with the Firebase values to use the console (docs/ADMIN.md).';
+
+  @override
+  String get adminSignInBody =>
+      'Sign in with the Google account that has admin access.';
+
+  @override
+  String get adminSignIn => 'Sign in with Google';
+
+  @override
+  String get adminTestSignInTitle => 'Local emulators (debug build)';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminPassword => 'Password';
+
+  @override
+  String get adminTestSignIn => 'Sign in to the emulator';
+
+  @override
+  String get adminNotAllowedTitle => 'Not an admin';
+
+  @override
+  String get adminNotAllowedBody =>
+      'This account has no admin access yet. Grant it to the account below (docs/ADMIN.md), then check again.';
+
+  @override
+  String adminAccountId(String uid) {
+    return 'Account id: $uid';
+  }
+
+  @override
+  String get adminCheckAgain => 'Check again';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminRefresh => 'Refresh';
+
+  @override
+  String get adminTabOverview => 'Overview';
+
+  @override
+  String get adminTabFeedback => 'Feedback';
+
+  @override
+  String get adminTabApp => 'App';
+
+  @override
+  String get adminInstalls => 'Installs';
+
+  @override
+  String get adminNewToday => 'New today';
+
+  @override
+  String get adminNew7 => 'New, 7 days';
+
+  @override
+  String get adminNew30 => 'New, 30 days';
+
+  @override
+  String get adminActiveToday => 'Active today';
+
+  @override
+  String get adminActive7 => 'Active, 7 days';
+
+  @override
+  String get adminActive30 => 'Active, 30 days';
+
+  @override
+  String get adminAway30 => 'Not seen for 30+ days';
+
+  @override
+  String get adminOpenedOnce => 'Opened on one day only';
+
+  @override
+  String get adminNewByDay => 'New installs, last 14 days';
+
+  @override
+  String get adminVersions => 'App version';
+
+  @override
+  String get adminLanguages => 'Phone language';
+
+  @override
+  String get adminNoInstalls => 'No install has reported yet.';
+
+  @override
+  String get adminOverviewNote =>
+      'Counts only installs that share statistics. Active means the app was opened that day.';
+
+  @override
+  String adminFeedbackOpen(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String adminFeedbackDone(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get adminNoFeedback => 'Nothing here.';
+
+  @override
+  String adminFeedbackMeta(
+    String date,
+    String version,
+    int build,
+    String lang,
+  ) {
+    return '$date · $version ($build) · $lang';
+  }
+
+  @override
+  String get adminNote => 'Note';
+
+  @override
+  String adminNoteValue(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get adminMarkDone => 'Mark done';
+
+  @override
+  String get adminReopen => 'Reopen';
+
+  @override
+  String get adminDeleteFeedback => 'Delete feedback';
+
+  @override
+  String get adminDeleteFeedbackConfirm => 'Delete this feedback for good?';
+
+  @override
+  String get adminActionFailed =>
+      'That didn\'t work. Check the connection, and that this account is still an admin.';
+
+  @override
+  String adminThisBuild(int build) {
+    return 'This phone runs build $build.';
+  }
+
+  @override
+  String get adminLatestBuild => 'Build on Google Play';
+
+  @override
+  String get adminLatestBuildHelp =>
+      'Older builds are told a newer version is available. 0 turns this off.';
+
+  @override
+  String get adminMinBuild => 'Oldest build allowed';
+
+  @override
+  String get adminMinBuildHelp =>
+      'Builds below this are blocked until they update. 0 blocks nothing.';
+
+  @override
+  String get adminAnnouncement => 'Announcement';
+
+  @override
+  String get adminAnnouncementHelp =>
+      'Shown on the home screen until closed. Leave the title empty for none.';
+
+  @override
+  String get adminNoticeTitle => 'Title';
+
+  @override
+  String get adminNoticeBody => 'Message';
+
+  @override
+  String get adminNoticeLink => 'Link (https, optional)';
+
+  @override
+  String get adminSaved => 'Saved.';
+
+  @override
+  String get adminProblemMinAboveLatest =>
+      'The oldest build allowed can\'t be above the build on Google Play.';
+
+  @override
+  String get adminProblemNoTitle => 'An announcement needs a title.';
+
+  @override
+  String get adminProblemBadLink => 'The link must start with https://';
+
+  @override
+  String get adminBlockTitle => 'Block older builds?';
+
+  @override
+  String adminBlockBody(int build) {
+    return 'Every install below build $build will only see “Update needed” until it updates. Make sure build $build or newer is live on Google Play for everyone first.';
+  }
+
+  @override
+  String get adminBlockConfirm => 'Block them';
 }

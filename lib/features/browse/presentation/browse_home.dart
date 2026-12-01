@@ -7,6 +7,7 @@ import '../../../core/l10n.dart';
 import '../../../core/media_labels.dart';
 import '../../access/presentation/access_screen.dart';
 import '../../access/presentation/storage_access_controller.dart';
+import '../../backend/presentation/backend_controller.dart';
 import '../../home/presentation/home_actions.dart';
 import '../../media/domain/media_file.dart';
 import '../../media/domain/media_source.dart';
@@ -139,7 +140,11 @@ class _AllFilesCard extends ConsumerWidget {
           children: [
             Text(l10n.allFilesTitle, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
-            Text(l10n.allFilesBody),
+            Text(
+              ref.watch(backendAvailableProvider)
+                  ? l10n.allFilesBodyOnline
+                  : l10n.allFilesBody,
+            ),
             const SizedBox(height: 12),
             FilledButton.icon(
               key: const Key('allow-all-files'),

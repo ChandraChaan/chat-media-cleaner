@@ -1417,7 +1417,7 @@ abstract class AppLocalizations {
   /// No description provided for @allFilesAccessBody.
   ///
   /// In en, this message translates to:
-  /// **'Use the app as a full file manager for your phone and memory card. Your chat apps\' media folders are then found for you, with no folder picking. Nothing leaves your phone.'**
+  /// **'Use the app as a full file manager for your phone and memory card. Your chat apps\' media folders are then found for you, with no folder picking. Your files never leave your phone.'**
   String get allFilesAccessBody;
 
   /// No description provided for @allFilesWithout.
@@ -1872,7 +1872,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageScanBodyAll.
   ///
   /// In en, this message translates to:
-  /// **'Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. Nothing leaves your phone.'**
+  /// **'Scanning reads file names and sizes across your storage, then compares files of the same size to find duplicates. None of it leaves your phone.'**
   String get storageScanBodyAll;
 
   /// No description provided for @storageScanBodyFolders.
@@ -1910,6 +1910,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{free} free'**
   String volumeFree(String free);
+
+  /// No description provided for @promiseFilesStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your files, their names and your chats never leave your phone.'**
+  String get promiseFilesStay;
+
+  /// No description provided for @allFilesBodyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to all files to use Chat Media Cleaner as a file manager: browse your whole phone and memory card, copy, move, compress and clean up anything. Files stay on your phone; the app never uploads them.'**
+  String get allFilesBodyOnline;
+
+  /// No description provided for @privacyBodyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads and no account. Your files, their names and your chats never leave your phone. The app goes online only to check for updates and announcements, to share anonymous statistics if you allow it, and to send feedback you write.'**
+  String get privacyBodyOnline;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and feedback'**
+  String get settingsPrivacy;
+
+  /// No description provided for @usageSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous statistics'**
+  String get usageSetting;
+
+  /// No description provided for @usageSettingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s version, your phone\'s language and the days you open the app. Never your files, folders or chats.'**
+  String get usageSettingBody;
+
+  /// No description provided for @usageAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve the app?'**
+  String get usageAskTitle;
+
+  /// No description provided for @usageAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous statistics: the app\'s version, your phone\'s language and the days you open the app. Never anything about your files, folders or chats. You can change this in Settings.'**
+  String get usageAskBody;
+
+  /// No description provided for @usageAskYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get usageAskYes;
+
+  /// No description provided for @usageAskNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get usageAskNo;
+
+  /// No description provided for @deleteDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my statistics'**
+  String get deleteDataTitle;
+
+  /// No description provided for @deleteDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes this install\'s record and any feedback you sent, and turns sharing off.'**
+  String get deleteDataBody;
+
+  /// No description provided for @deleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteDataConfirm;
+
+  /// No description provided for @deleteDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted. Sharing is now off.'**
+  String get deleteDataDone;
+
+  /// No description provided for @deleteDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete right now. Please try again when you\'re online.'**
+  String get deleteDataFailed;
+
+  /// No description provided for @versionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({build})'**
+  String versionLine(String version, int build);
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get feedbackIdea;
+
+  /// No description provided for @feedbackProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedbackProblem;
+
+  /// No description provided for @feedbackPraise.
+  ///
+  /// In en, this message translates to:
+  /// **'Praise'**
+  String get feedbackPraise;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the developer know?'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with the app\'s version and your phone\'s language. Nothing about your files is attached, so please describe the problem in your own words.'**
+  String get feedbackDisclosure;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your feedback was sent.'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Please try again when you\'re online.'**
+  String get feedbackOffline;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send. Please try again.'**
+  String get feedbackFailed;
+
+  /// No description provided for @updateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateAction;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version is available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the latest fixes and features from Google Play.'**
+  String get updateAvailableBody;
+
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update needed'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Chat Media Cleaner is no longer supported. Update it from Google Play to carry on. Your files and the app\'s trash are not affected.'**
+  String get updateRequiredBody;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that. Please try again.'**
+  String get linkFailed;
+
+  /// No description provided for @noticeDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get noticeDismiss;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner console'**
+  String get adminTitle;
+
+  /// No description provided for @adminUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This build has no backend. Build it with the Firebase values to use the console (docs/ADMIN.md).'**
+  String get adminUnavailable;
+
+  /// No description provided for @adminSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the Google account that has admin access.'**
+  String get adminSignInBody;
+
+  /// No description provided for @adminSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get adminSignIn;
+
+  /// No description provided for @adminTestSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local emulators (debug build)'**
+  String get adminTestSignInTitle;
+
+  /// No description provided for @adminEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminEmail;
+
+  /// No description provided for @adminPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get adminPassword;
+
+  /// No description provided for @adminTestSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to the emulator'**
+  String get adminTestSignIn;
+
+  /// No description provided for @adminNotAllowedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not an admin'**
+  String get adminNotAllowedTitle;
+
+  /// No description provided for @adminNotAllowedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has no admin access yet. Grant it to the account below (docs/ADMIN.md), then check again.'**
+  String get adminNotAllowedBody;
+
+  /// No description provided for @adminAccountId.
+  ///
+  /// In en, this message translates to:
+  /// **'Account id: {uid}'**
+  String adminAccountId(String uid);
+
+  /// No description provided for @adminCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get adminCheckAgain;
+
+  /// No description provided for @adminSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get adminSignOut;
+
+  /// No description provided for @adminRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get adminRefresh;
+
+  /// No description provided for @adminTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminTabOverview;
+
+  /// No description provided for @adminTabFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get adminTabFeedback;
+
+  /// No description provided for @adminTabApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get adminTabApp;
+
+  /// No description provided for @adminInstalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs'**
+  String get adminInstalls;
+
+  /// No description provided for @adminNewToday.
+  ///
+  /// In en, this message translates to:
+  /// **'New today'**
+  String get adminNewToday;
+
+  /// No description provided for @adminNew7.
+  ///
+  /// In en, this message translates to:
+  /// **'New, 7 days'**
+  String get adminNew7;
+
+  /// No description provided for @adminNew30.
+  ///
+  /// In en, this message translates to:
+  /// **'New, 30 days'**
+  String get adminNew30;
+
+  /// No description provided for @adminActiveToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Active today'**
+  String get adminActiveToday;
+
+  /// No description provided for @adminActive7.
+  ///
+  /// In en, this message translates to:
+  /// **'Active, 7 days'**
+  String get adminActive7;
+
+  /// No description provided for @adminActive30.
+  ///
+  /// In en, this message translates to:
+  /// **'Active, 30 days'**
+  String get adminActive30;
+
+  /// No description provided for @adminAway30.
+  ///
+  /// In en, this message translates to:
+  /// **'Not seen for 30+ days'**
+  String get adminAway30;
+
+  /// No description provided for @adminOpenedOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened on one day only'**
+  String get adminOpenedOnce;
+
+  /// No description provided for @adminNewByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'New installs, last 14 days'**
+  String get adminNewByDay;
+
+  /// No description provided for @adminVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get adminVersions;
+
+  /// No description provided for @adminLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get adminLanguages;
+
+  /// No description provided for @adminNoInstalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No install has reported yet.'**
+  String get adminNoInstalls;
+
+  /// No description provided for @adminOverviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts only installs that share statistics. Active means the app was opened that day.'**
+  String get adminOverviewNote;
+
+  /// No description provided for @adminFeedbackOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count})'**
+  String adminFeedbackOpen(int count);
+
+  /// No description provided for @adminFeedbackDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String adminFeedbackDone(int count);
+
+  /// No description provided for @adminNoFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here.'**
+  String get adminNoFeedback;
+
+  /// No description provided for @adminFeedbackMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {version} ({build}) · {lang}'**
+  String adminFeedbackMeta(String date, String version, int build, String lang);
+
+  /// No description provided for @adminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get adminNote;
+
+  /// No description provided for @adminNoteValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String adminNoteValue(String note);
+
+  /// No description provided for @adminMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get adminMarkDone;
+
+  /// No description provided for @adminReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get adminReopen;
+
+  /// No description provided for @adminDeleteFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete feedback'**
+  String get adminDeleteFeedback;
+
+  /// No description provided for @adminDeleteFeedbackConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this feedback for good?'**
+  String get adminDeleteFeedbackConfirm;
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Check the connection, and that this account is still an admin.'**
+  String get adminActionFailed;
+
+  /// No description provided for @adminThisBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone runs build {build}.'**
+  String adminThisBuild(int build);
+
+  /// No description provided for @adminLatestBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build on Google Play'**
+  String get adminLatestBuild;
+
+  /// No description provided for @adminLatestBuildHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Older builds are told a newer version is available. 0 turns this off.'**
+  String get adminLatestBuildHelp;
+
+  /// No description provided for @adminMinBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest build allowed'**
+  String get adminMinBuild;
+
+  /// No description provided for @adminMinBuildHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds below this are blocked until they update. 0 blocks nothing.'**
+  String get adminMinBuildHelp;
+
+  /// No description provided for @adminAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement'**
+  String get adminAnnouncement;
+
+  /// No description provided for @adminAnnouncementHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the home screen until closed. Leave the title empty for none.'**
+  String get adminAnnouncementHelp;
+
+  /// No description provided for @adminNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get adminNoticeTitle;
+
+  /// No description provided for @adminNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get adminNoticeBody;
+
+  /// No description provided for @adminNoticeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link (https, optional)'**
+  String get adminNoticeLink;
+
+  /// No description provided for @adminSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get adminSaved;
+
+  /// No description provided for @adminProblemMinAboveLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'The oldest build allowed can\'t be above the build on Google Play.'**
+  String get adminProblemMinAboveLatest;
+
+  /// No description provided for @adminProblemNoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An announcement needs a title.'**
+  String get adminProblemNoTitle;
+
+  /// No description provided for @adminProblemBadLink.
+  ///
+  /// In en, this message translates to:
+  /// **'The link must start with https://'**
+  String get adminProblemBadLink;
+
+  /// No description provided for @adminBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block older builds?'**
+  String get adminBlockTitle;
+
+  /// No description provided for @adminBlockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every install below build {build} will only see “Update needed” until it updates. Make sure build {build} or newer is live on Google Play for everyone first.'**
+  String adminBlockBody(int build);
+
+  /// No description provided for @adminBlockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block them'**
+  String get adminBlockConfirm;
 }
 
 class _AppLocalizationsDelegate

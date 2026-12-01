@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -14,6 +15,20 @@ val keystoreProperties = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 val hasReleaseKey = keystoreProperties.getProperty("storeFile") != null
+
+// The optional backend (docs/ADMIN.md) is switched on by Dart defines, which
+// Flutter hands to Gradle as base64 `KEY=VALUE` items. Without them the app
+// has no backend, and the release build drops the internet permission that
+// the Firebase libraries would otherwise bring in.
+val dartDefines: Map<String, String> =
+    ((project.findProperty("dart-defines") as String?) ?: "")
+        .split(",")
+        .filter { it.isNotBlank() }
+        .mapNotNull { runCatching { String(Base64.getDecoder().decode(it)) }.getOrNull() }
+        .filter { it.contains("=") }
+        .associate { it.substringBefore("=") to it.substringAfter("=") }
+val hasBackend = listOf("FIREBASE_API_KEY", "FIREBASE_APP_ID", "FIREBASE_PROJECT_ID")
+    .all { !dartDefines[it].isNullOrBlank() }
 
 android {
     namespace = "dev.chandra.chat_media_cleaner"
@@ -55,6 +70,15 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+}
+
+androidComponents {
+    // Debug and profile builds keep the permission: Flutter's tools need it.
+    onVariants(selector().withBuildType("release")) { variant ->
+        if (!hasBackend) {
+            variant.sources.manifests.addStaticManifestFile("src/offline/AndroidManifest.xml")
+        }
     }
 }
 
