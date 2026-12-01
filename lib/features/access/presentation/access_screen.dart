@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/widgets.dart';
 import '../../../core/l10n.dart';
 import '../../../core/media_labels.dart';
+import '../../backend/presentation/backend_controller.dart';
 import '../../browse/presentation/browse_home.dart';
 import '../../media/domain/media_source.dart';
 import '../../settings/presentation/settings_controller.dart';
@@ -90,7 +91,7 @@ class _AccessScreenState extends ConsumerState<AccessScreen> {
             ),
             const SizedBox(height: 20),
             _Promise(icon: Icons.folder_outlined, text: l10n.promiseOnlyFolder),
-            _Promise(icon: Icons.wifi_off, text: l10n.promiseOffline),
+            const _NetworkPromise(),
             _Promise(icon: Icons.checklist, text: l10n.promiseReview),
             _Promise(icon: Icons.restore, text: l10n.promiseTrash),
             const SizedBox(height: 20),
@@ -237,6 +238,21 @@ class _Steps extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// What the app promises about the network: no internet permission in a
+/// build without a backend, and files that never leave the phone in one
+/// with it.
+class _NetworkPromise extends ConsumerWidget {
+  const _NetworkPromise();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return ref.watch(backendAvailableProvider)
+        ? _Promise(icon: Icons.lock_outline, text: l10n.promiseFilesStay)
+        : _Promise(icon: Icons.wifi_off, text: l10n.promiseOffline);
   }
 }
 

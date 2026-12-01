@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_backend.dart';
 import 'fake_media_storage.dart';
 import 'memory_stores.dart';
 
@@ -18,7 +19,15 @@ final class TestApp {
     DateTime? now,
     int trashDays = 7,
     FakeMediaStorage? storage,
+    FakeAppBackend? backend,
+    FakeAdminBackend? admin,
+    MemoryBackendPrefsStore? backendPrefs,
+    this.language = 'en',
   }) : storage = storage ?? FakeMediaStorage(),
+       // Like a build without Firebase values, unless a test says otherwise.
+       backend = backend ?? FakeAppBackend.offline(),
+       admin = admin ?? FakeAdminBackend(isAvailable: backend != null),
+       backendPrefs = backendPrefs ?? MemoryBackendPrefsStore(),
        settings = MemorySettingsStore(
          AppSettings(sources: sources, trashDays: trashDays),
        ),
@@ -36,9 +45,20 @@ final class TestApp {
   final MemoryTrashIndexStore trashStore;
   final MemoryPlaybackPositionStore positions;
   final MemoryPlacesStore places;
+  final FakeAppBackend backend;
+  final FakeAdminBackend admin;
+  final MemoryBackendPrefsStore backendPrefs;
+  final String language;
+
+  /// Every link the app tried to open outside itself.
+  final openedLinks = <Uri>[];
   DateTime now;
 
-  Widget build() => ProviderScope(
+  Widget build() => wrap(const ChatMediaCleanerApp());
+
+  /// [child] with every provider faked: the whole app, or one screen
+  /// inside a [MaterialApp] of its own.
+  Widget wrap(Widget child) => ProviderScope(
     overrides: [
       mediaStorageProvider.overrideWithValue(storage),
       mediaViewerProvider.overrideWithValue(storage),
@@ -50,8 +70,16 @@ final class TestApp {
       settingsStoreProvider.overrideWithValue(settings),
       trashIndexStoreProvider.overrideWithValue(trashStore),
       clockProvider.overrideWithValue(() => now),
+      appBackendProvider.overrideWithValue(backend),
+      adminBackendProvider.overrideWithValue(admin),
+      backendPrefsStoreProvider.overrideWithValue(backendPrefs),
+      deviceLanguageProvider.overrideWithValue(() => language),
+      linkOpenerProvider.overrideWithValue((uri) async {
+        openedLinks.add(uri);
+        return true;
+      }),
     ],
-    child: const ChatMediaCleanerApp(),
+    child: child,
   );
 
   /// Pumps the app on a phone-sized screen (Pixel 7: 412 x 915 dp).

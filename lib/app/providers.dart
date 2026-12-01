@@ -1,5 +1,17 @@
+import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/backend_config.dart';
+import '../features/admin/data/firebase_admin_backend.dart';
+import '../features/admin/data/offline_admin_backend.dart';
+import '../features/admin/domain/admin_backend.dart';
+import '../features/backend/data/firebase_app_backend.dart';
+import '../features/backend/data/firebase_services.dart';
+import '../features/backend/data/link_opener.dart';
+import '../features/backend/data/offline_app_backend.dart';
+import '../features/backend/data/prefs_backend_store.dart';
+import '../features/backend/domain/app_backend.dart';
 import '../features/media/data/platform_media_storage.dart';
 import '../features/media/domain/media_storage.dart';
 import '../features/places/data/prefs_places_store.dart';
@@ -63,4 +75,41 @@ final trashRepositoryProvider = Provider<TrashRepository>(
     store: ref.watch(trashIndexStoreProvider),
     clock: ref.watch(clockProvider),
   ),
+);
+
+/// The optional backend (docs/ADMIN.md). A build without the Firebase
+/// values gets the offline stand-ins and never touches the network.
+final backendConfigProvider = Provider<BackendConfig>(
+  (ref) => BackendConfig.fromEnvironment,
+);
+
+final firebaseServicesProvider = Provider<FirebaseServices>(
+  (ref) => FirebaseServices(ref.watch(backendConfigProvider)),
+);
+
+final appBackendProvider = Provider<AppBackend>(
+  (ref) => ref.watch(backendConfigProvider).isConfigured
+      ? FirebaseAppBackend(ref.watch(firebaseServicesProvider))
+      : const OfflineAppBackend(),
+);
+
+final adminBackendProvider = Provider<AdminBackend>(
+  (ref) => ref.watch(backendConfigProvider).isConfigured
+      ? FirebaseAdminBackend(ref.watch(firebaseServicesProvider))
+      : const OfflineAdminBackend(),
+);
+
+final backendPrefsStoreProvider = Provider<BackendPrefsStore>(
+  (ref) => PrefsBackendStore(),
+);
+
+/// The phone's language code, for example `en`.
+final deviceLanguageProvider = Provider<String Function()>(
+  (ref) =>
+      () => PlatformDispatcher.instance.locale.languageCode,
+);
+
+/// Opens a link outside the app. False when nothing could open it.
+final linkOpenerProvider = Provider<Future<bool> Function(Uri uri)>(
+  (ref) => openExternally,
 );

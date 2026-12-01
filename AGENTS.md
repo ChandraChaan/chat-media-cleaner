@@ -9,6 +9,7 @@
 - **Folders:** feature-first, `lib/features/<feature>/{data,domain,presentation}`, shared code in `lib/core/`, wiring in `lib/app/`.
 - **Generated code:** localisations only (`lib/l10n/app_localizations*.dart`, from `lib/l10n/app_en.arb`).
 - **Supported:** Android only. Storage access is native Kotlin in `android/app/src/main/kotlin/.../storage/`.
+- **Backend:** optional and off by default. `lib/features/backend/` and `lib/features/admin/` talk to Firebase only in a build made with `--dart-define-from-file=config/backend.json`; without it the app has no internet permission. Never send anything about the user's files, folders or chats. See `docs/ADMIN.md`; `firestore.rules` is tested with `cd tools/admin && npm run test:rules`.
 - **Tests:** `flutter test` (Dart) and `cd android && ./gradlew :app:testDebugUnitTest` (Kotlin). README images come from `flutter test --run-skipped --tags tools --update-goldens test/tools`.
 
 When existing code disagrees with these rules, **follow the existing code in that file** and mention the difference. Don't refactor unrelated code.

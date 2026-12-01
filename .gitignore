@@ -52,3 +52,10 @@ android/keystore/
 
 # Release build output
 release/
+
+# The real backend values (docs/ADMIN.md); the example files are committed.
+config/backend.json
+.firebaserc
+node_modules/
+firebase-debug.log
+firestore-debug.log

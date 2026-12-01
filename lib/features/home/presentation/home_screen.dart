@@ -7,6 +7,7 @@ import '../../../core/l10n.dart';
 import '../../../core/media_labels.dart';
 import '../../../core/theme.dart';
 import '../../access/presentation/access_screen.dart';
+import '../../backend/presentation/backend_notices.dart';
 import '../../media/domain/media_report.dart';
 import '../../media/domain/media_scanner.dart';
 import '../../media/domain/media_type.dart';
@@ -40,6 +41,7 @@ class HomeScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
+            const BackendNotices(),
             const _SourcesRow(),
             const SizedBox(height: 12),
             switch (scan) {
