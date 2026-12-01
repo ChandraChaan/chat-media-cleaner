@@ -6,7 +6,7 @@ stay correct and must not change.
 
 ## 1. Privacy policy
 
-Replaces `playstore-builds/app-policies/chat-media-cleaner/privacy.html`. Set the effective date to
+Replaces the published privacy policy page for this app. Set the effective date to
 the day it is published, and publish it **before** the release reaches users.
 
 ```html

@@ -5,8 +5,8 @@ the Firebase values below has **no internet permission** and behaves exactly as 
 describes what changes when you switch the backend on, how to set it up, and what is still waiting
 for a decision.
 
-Modelled on Devalay's owner console (`sanatan-app/Sanatan/docs/ADMIN.md`), cut down to what a file
-manager can justify. Nothing in the repository creates or deploys anything by itself.
+Modelled on the owner console of Devalay (another app by the same developer), cut down to what a
+file manager can justify. Nothing in the repository creates or deploys anything by itself.
 
 ## What a backend-enabled build sends
 
