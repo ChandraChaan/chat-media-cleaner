@@ -196,7 +196,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// A list tile with a drop-down of number choices, for example days.
+/// A title with a drop-down of number choices, for example days.
 class _ChoiceTile<T extends Object> extends StatelessWidget {
   const _ChoiceTile({
     required this.title,
@@ -215,17 +215,45 @@ class _ChoiceTile<T extends Object> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(title),
-      trailing: DropdownButton<T>(
-        value: value,
-        onChanged: (v) {
-          if (v != null) onChanged(v);
-        },
-        items: [
-          for (final c in choices)
-            DropdownMenuItem(value: c, child: Text(label(c))),
+    final theme = Theme.of(context);
+    // Not a ListTile: its trailing slot can't wrap, and with large text on
+    // a narrow phone the drop-down is wider than the tile allows. Here the
+    // choice sits beside the title when both fit, and under it when not.
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 16,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          // As wide as its longest choice, but never wider than the row:
+          // past that the label is cut short instead of overflowing.
+          IntrinsicWidth(
+            child: DropdownButton<T>(
+              isExpanded: true,
+              value: value,
+              onChanged: (v) {
+                if (v != null) onChanged(v);
+              },
+              items: [
+                for (final c in choices)
+                  DropdownMenuItem(
+                    value: c,
+                    child: Text(
+                      label(c),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
